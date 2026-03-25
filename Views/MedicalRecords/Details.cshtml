@@ -1,0 +1,133 @@
+@{
+    ViewData["Title"] = "Medical Record Details";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+@model GlobalMedicare.Models.MedicalRecord
+
+<div class="page-header">
+    <h1>Medical Record - @Model.RecordType</h1>
+</div>
+
+<div class="action-buttons mb-4">
+    <a href="/MedicalRecords" class="btn btn-secondary">Back to List</a>
+    <a href="/MedicalRecords/Edit/@Model.Id" class="btn btn-info">Edit</a>
+    <a href="/MedicalRecords/Delete/@Model.Id" class="btn btn-danger">Delete</a>
+</div>
+
+<div class="card">
+    <div class="card-header">
+        <h2>Record Details</h2>
+    </div>
+    <div class="card-body">
+        <table>
+            <tr>
+                <td><strong>Patient:</strong></td>
+                <td>
+                    <a href="/Patients/Details/@Model.Patient?.Id">@Model.Patient?.FirstName @Model.Patient?.LastName</a>
+                </td>
+            </tr>
+            <tr>
+                <td><strong>Doctor:</strong></td>
+                <td>
+                    <a href="/Doctors/Details/@Model.Doctor?.Id">Dr. @Model.Doctor?.FirstName @Model.Doctor?.LastName</a>
+                </td>
+            </tr>
+            <tr>
+                <td><strong>Record Type:</strong></td>
+                <td>@Model.RecordType</td>
+            </tr>
+            <tr>
+                <td><strong>Record Date:</strong></td>
+                <td>@Model.RecordDate.ToString("MMMM dd, yyyy")</td>
+            </tr>
+        </table>
+    </div>
+</div>
+
+<div class="card">
+    <div class="card-header">
+        <h2>Medical Information</h2>
+    </div>
+    <div class="card-body">
+        @if (Model.Diagnosis != null)
+        {
+            <div class="form-group">
+                <h4>Diagnosis</h4>
+                <p>@Model.Diagnosis</p>
+            </div>
+        }
+
+        @if (Model.Symptoms != null)
+        {
+            <div class="form-group">
+                <h4>Symptoms</h4>
+                <p>@Model.Symptoms</p>
+            </div>
+        }
+
+        @if (Model.Prescription != null)
+        {
+            <div class="form-group">
+                <h4>Prescription</h4>
+                <p>@Model.Prescription</p>
+            </div>
+        }
+
+        @if (Model.Treatment != null)
+        {
+            <div class="form-group">
+                <h4>Treatment</h4>
+                <p>@Model.Treatment</p>
+            </div>
+        }
+
+        @if (Model.LabTests != null)
+        {
+            <div class="form-group">
+                <h4>Lab Tests</h4>
+                <p>@Model.LabTests</p>
+            </div>
+        }
+
+        @if (Model.Notes != null)
+        {
+            <div class="form-group">
+                <h4>Notes</h4>
+                <p>@Model.Notes</p>
+            </div>
+        }
+    </div>
+</div>
+
+@section CSS {
+    <style>
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        tr {
+            border-bottom: 1px solid #ddd;
+        }
+        td {
+            padding: 12px;
+        }
+        td strong {
+            min-width: 120px;
+            display: inline-block;
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        .form-group h4 {
+            color: #0d47a1;
+            margin-bottom: 10px;
+        }
+        .form-group p {
+            background-color: #f5f5f5;
+            padding: 12px;
+            border-radius: 4px;
+            margin: 0;
+        }
+    </style>
+}

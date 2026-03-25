@@ -1,0 +1,66 @@
+@{
+    ViewData["Title"] = "Create Appointment";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+@model GlobalMedicare.Models.Appointment
+
+<div class="page-header">
+    <h1>Book New Appointment</h1>
+</div>
+
+<div class="action-buttons mb-4">
+    <a href="/Appointments" class="btn btn-secondary">Back to List</a>
+</div>
+
+<div class="card" style="max-width: 600px;">
+    <div class="card-body">
+        <form method="post">
+            <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+
+            <div class="form-group">
+                <label asp-for="PatientId"></label>
+                <select asp-for="PatientId" class="form-control" asp-items="@(new SelectList(ViewBag.Patients ?? new List<GlobalMedicare.Models.Patient>(), "Id", "FirstName"))">
+                    <option value="">Select Patient</option>
+                </select>
+                <span asp-validation-for="PatientId" class="field-validation-error"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="DoctorId"></label>
+                <select asp-for="DoctorId" class="form-control" asp-items="@(new SelectList(ViewBag.Doctors ?? new List<GlobalMedicare.Models.Doctor>(), "Id", "FirstName"))">
+                    <option value="">Select Doctor</option>
+                </select>
+                <span asp-validation-for="DoctorId" class="field-validation-error"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="AppointmentDate"></label>
+                <input asp-for="AppointmentDate" class="form-control" type="date" />
+                <span asp-validation-for="AppointmentDate" class="field-validation-error"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="AppointmentTime"></label>
+                <input asp-for="AppointmentTime" class="form-control" type="time" />
+                <span asp-validation-for="AppointmentTime" class="field-validation-error"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="Reason"></label>
+                <input asp-for="Reason" class="form-control" />
+            </div>
+
+            <div class="form-group">
+                <label asp-for="Notes"></label>
+                <textarea asp-for="Notes" class="form-control"></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-block">Book Appointment</button>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Global Medicare</title>
+    <link rel="stylesheet" href="~/css/styles.css" />
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="container">
+            <div style="display: flex; justify-content: space-between; align-items: center; width: 100%;">
+                <a class="navbar-brand" href="/">
+                    🏥 Global Medicare
+                </a>
+                <ul class="navbar-nav">
+                    @if (User?.Identity?.IsAuthenticated ?? false)
+                    {
+                        <li class="nav-item">
+                            <a class="nav-link" href="/">Home</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="/Patients">Patients</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="/Doctors">Doctors</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="/Appointments">Appointments</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="/MedicalRecords">Medical Records</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="/Account/Profile">Profile</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="/Account/Logout">Logout</a>
+                        </li>
+                    }
+                    else
+                    {
+                        <li class="nav-item">
+                            <a class="nav-link" href="/Account/Login">Login</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="/Account/Register">Register</a>
+                        </li>
+                    }
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main>
+        <div class="container">
+            @if (TempData["Success"] != null)
+            {
+                <div class="alert alert-success alert-dismissible">
+                    @TempData["Success"]
+                    <button type="button" class="close">&times;</button>
+                </div>
+            }
+
+            @if (TempData["Error"] != null)
+            {
+                <div class="alert alert-danger alert-dismissible">
+                    @TempData["Error"]
+                    <button type="button" class="close">&times;</button>
+                </div>
+            }
+
+            @if (TempData["Warning"] != null)
+            {
+                <div class="alert alert-warning alert-dismissible">
+                    @TempData["Warning"]
+                    <button type="button" class="close">&times;</button>
+                </div>
+            }
+
+            @RenderBody()
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 Global Medicare. All rights reserved.</p>
+            <p>
+                <a href="/">Home</a> | 
+                <a href="/Account/Privacy">Privacy</a> | 
+                <a href="/">Support</a>
+            </p>
+            <p>Providing healthcare management solutions since 2026.</p>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="~/js/main.js"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

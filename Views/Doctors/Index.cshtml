@@ -1,0 +1,65 @@
+@{
+    ViewData["Title"] = "Doctors";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+@model List<GlobalMedicare.Models.Doctor>
+
+<div class="page-header">
+    <h1>Doctors</h1>
+    <p>Manage healthcare professionals</p>
+</div>
+
+<div class="action-buttons mb-4">
+    <a href="/Doctors/Create" class="btn btn-primary">Add New Doctor</a>
+    <input type="text" id="searchInput" placeholder="Search doctors..." class="search-input" style="flex: 1; padding: 10px; border: 1px solid #ddd; border-radius: 4px;" />
+</div>
+
+@if (Model == null || Model.Count == 0)
+{
+    <div class="alert alert-info">
+        No doctors found. <a href="/Doctors/Create">Add the first doctor</a>.
+    </div>
+}
+else
+{
+    <div class="card">
+        <div class="card-body">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Specialization</th>
+                        <th>Experience</th>
+                        <th>License Number</th>
+                        <th>Email</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var doctor in Model)
+                    {
+                        <tr>
+                            <td>@doctor.FirstName @doctor.LastName</td>
+                            <td>@doctor.Specialization</td>
+                            <td>@(doctor.ExperienceYears ?? 0) years</td>
+                            <td>@doctor.LicenseNumber</td>
+                            <td>@doctor.Email</td>
+                            <td>
+                                <span class="badge badge-@(doctor.IsAvailable ? "success" : "danger")">
+                                    @(doctor.IsAvailable ? "Available" : "Unavailable")
+                                </span>
+                            </td>
+                            <td>
+                                <a href="/Doctors/Details/@doctor.Id" class="btn btn-sm btn-info">View</a>
+                                <a href="/Doctors/Edit/@doctor.Id" class="btn btn-sm btn-warning">Edit</a>
+                                <a href="/Doctors/Delete/@doctor.Id" class="btn btn-sm btn-danger" data-confirm-delete>Delete</a>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+}

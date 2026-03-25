@@ -1,0 +1,165 @@
+@{
+    ViewData["Title"] = "Patient Details";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+@model GlobalMedicare.Models.Patient
+
+<div class="page-header">
+    <h1>@Model.FirstName @Model.LastName</h1>
+    <p>Patient ID: <strong>@Model.PatientId</strong></p>
+</div>
+
+<div class="action-buttons mb-4">
+    <a href="/Patients" class="btn btn-secondary">Back to List</a>
+    <a href="/Patients/Edit/@Model.Id" class="btn btn-info">Edit</a>
+    <a href="/Patients/Delete/@Model.Id" class="btn btn-danger">Delete</a>
+</div>
+
+<div class="card">
+    <div class="card-header">
+        <h2>Personal Information</h2>
+    </div>
+    <div class="card-body">
+        <table class="details-table">
+            <tr>
+                <td><strong>Name:</strong></td>
+                <td>@Model.FirstName @Model.LastName</td>
+            </tr>
+            <tr>
+                <td><strong>Age:</strong></td>
+                <td>@Model.Age</td>
+            </tr>
+            <tr>
+                <td><strong>Gender:</strong></td>
+                <td>@Model.Gender</td>
+            </tr>
+            <tr>
+                <td><strong>Date of Birth:</strong></td>
+                <td>@Model.DateOfBirth.ToString("MM/dd/yyyy")</td>
+            </tr>
+            <tr>
+                <td><strong>Email:</strong></td>
+                <td>@Model.Email</td>
+            </tr>
+            <tr>
+                <td><strong>Phone:</strong></td>
+                <td>@Model.PhoneNumber</td>
+            </tr>
+            <tr>
+                <td><strong>Address:</strong></td>
+                <td>@Model.Address, @Model.City @Model.PostalCode</td>
+            </tr>
+            <tr>
+                <td><strong>Blood Type:</strong></td>
+                <td>@Model.BloodType</td>
+            </tr>
+            <tr>
+                <td><strong>Allergies:</strong></td>
+                <td>@Model.Allergies</td>
+            </tr>
+        </table>
+    </div>
+</div>
+
+<div class="card">
+    <div class="card-header">
+        <h2>Emergency Contact</h2>
+    </div>
+    <div class="card-body">
+        <p><strong>Name:</strong> @Model.EmergencyContactName</p>
+        <p><strong>Phone:</strong> @Model.EmergencyContactPhone</p>
+    </div>
+</div>
+
+@if (ViewBag.Appointments != null && ViewBag.Appointments.Count > 0)
+{
+    <div class="card">
+        <div class="card-header">
+            <h2>Recent Appointments</h2>
+        </div>
+        <div class="card-body">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Doctor</th>
+                        <th>Date</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var appt in ViewBag.Appointments)
+                    {
+                        <tr>
+                            <td>@appt.Doctor?.FirstName @appt.Doctor?.LastName</td>
+                            <td>@appt.AppointmentDate.ToString("MM/dd/yyyy")</td>
+                            <td><span class="badge badge-@(appt.Status == "Completed" ? "success" : "warning")">@appt.Status</span></td>
+                            <td><a href="/Appointments/Details/@appt.Id" class="btn btn-sm btn-info">View</a></td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+}
+
+@if (ViewBag.MedicalRecords != null && ViewBag.MedicalRecords.Count > 0)
+{
+    <div class="card">
+        <div class="card-header">
+            <h2>Medical Records</h2>
+        </div>
+        <div class="card-body">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Type</th>
+                        <th>Doctor</th>
+                        <th>Date</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var record in ViewBag.MedicalRecords)
+                    {
+                        <tr>
+                            <td>@record.RecordType</td>
+                            <td>@record.Doctor?.FirstName @record.Doctor?.LastName</td>
+                            <td>@record.RecordDate.ToString("MM/dd/yyyy")</td>
+                            <td><a href="/MedicalRecords/Details/@record.Id" class="btn btn-sm btn-info">View</a></td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+}
+
+@section CSS {
+    <style>
+        .details-table {
+            width: 100%;
+            padding: 0;
+            border-collapse: collapse;
+        }
+        .details-table tr {
+            border-bottom: 1px solid #ddd;
+        }
+        .details-table td {
+            padding: 12px;
+        }
+        .badge {
+            padding: 4px 8px;
+            border-radius: 3px;
+            font-size: 12px;
+            color: white;
+        }
+        .badge-success {
+            background-color: #4caf50;
+        }
+        .badge-warning {
+            background-color: #ff9800;
+        }
+    </style>
+}

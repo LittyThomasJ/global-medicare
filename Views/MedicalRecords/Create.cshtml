@@ -1,0 +1,93 @@
+@{
+    ViewData["Title"] = "Create Medical Record";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+@model GlobalMedicare.Models.MedicalRecord
+
+<div class="page-header">
+    <h1>Create Medical Record</h1>
+</div>
+
+<div class="action-buttons mb-4">
+    <a href="/MedicalRecords" class="btn btn-secondary">Back to List</a>
+</div>
+
+<div class="card" style="max-width: 700px;">
+    <div class="card-body">
+        <form method="post">
+            <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+
+            <div class="form-group">
+                <label asp-for="PatientId"></label>
+                <select asp-for="PatientId" class="form-control" asp-items="@(new SelectList(ViewBag.Patients ?? new List<GlobalMedicare.Models.Patient>(), "Id", "FirstName"))">
+                    <option value="">Select Patient</option>
+                </select>
+                <span asp-validation-for="PatientId" class="field-validation-error"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="DoctorId"></label>
+                <select asp-for="DoctorId" class="form-control" asp-items="@(new SelectList(ViewBag.Doctors ?? new List<GlobalMedicare.Models.Doctor>(), "Id", "FirstName"))">
+                    <option value="">Select Doctor</option>
+                </select>
+                <span asp-validation-for="DoctorId" class="field-validation-error"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="RecordType"></label>
+                <select asp-for="RecordType" class="form-control">
+                    <option value="">Select Type</option>
+                    <option value="Diagnosis">Diagnosis</option>
+                    <option value="Prescription">Prescription</option>
+                    <option value="Lab Test">Lab Test</option>
+                    <option value="Consultation">Consultation</option>
+                    <option value="Follow-up">Follow-up</option>
+                </select>
+                <span asp-validation-for="RecordType" class="field-validation-error"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="Diagnosis"></label>
+                <textarea asp-for="Diagnosis" class="form-control" rows="3"></textarea>
+                <span asp-validation-for="Diagnosis" class="field-validation-error"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="Prescription"></label>
+                <textarea asp-for="Prescription" class="form-control" rows="3"></textarea>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="LabTests"></label>
+                <textarea asp-for="LabTests" class="form-control" rows="3"></textarea>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="Symptoms"></label>
+                <textarea asp-for="Symptoms" class="form-control" rows="3"></textarea>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="Treatment"></label>
+                <textarea asp-for="Treatment" class="form-control" rows="3"></textarea>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="Notes"></label>
+                <textarea asp-for="Notes" class="form-control" rows="3"></textarea>
+            </div>
+
+            <div class="form-check">
+                <input asp-for="IsConfidential" type="checkbox" class="form-check-input" />
+                <label asp-for="IsConfidential" class="form-check-label">Mark as Confidential</label>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-block mt-4">Create Record</button>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

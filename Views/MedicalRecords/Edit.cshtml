@@ -1,0 +1,88 @@
+@{
+    ViewData["Title"] = "Edit Medical Record";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+@model GlobalMedicare.Models.MedicalRecord
+
+<div class="page-header">
+    <h1>Edit Medical Record</h1>
+</div>
+
+<div class="action-buttons mb-4">
+    <a href="/MedicalRecords/Details/@Model.Id" class="btn btn-secondary">Back to Details</a>
+    <a href="/MedicalRecords" class="btn btn-secondary">Back to List</a>
+</div>
+
+<div class="card" style="max-width: 700px;">
+    <div class="card-body">
+        <form method="post">
+            <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+
+            <input type="hidden" asp-for="Id" />
+
+            <div class="form-group">
+                <label>Patient</label>
+                <input type="text" class="form-control" value="@Model.Patient?.FirstName @Model.Patient?.LastName" disabled />
+            </div>
+
+            <div class="form-group">
+                <label>Doctor</label>
+                <input type="text" class="form-control" value="@Model.Doctor?.FirstName @Model.Doctor?.LastName" disabled />
+            </div>
+
+            <div class="form-group">
+                <label asp-for="RecordType"></label>
+                <select asp-for="RecordType" class="form-control">
+                    <option value="">Select Type</option>
+                    <option value="Diagnosis" selected="@(Model.RecordType == "Diagnosis")">Diagnosis</option>
+                    <option value="Prescription" selected="@(Model.RecordType == "Prescription")">Prescription</option>
+                    <option value="Lab Test" selected="@(Model.RecordType == "Lab Test")">Lab Test</option>
+                    <option value="Consultation" selected="@(Model.RecordType == "Consultation")">Consultation</option>
+                    <option value="Follow-up" selected="@(Model.RecordType == "Follow-up")">Follow-up</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="Diagnosis"></label>
+                <textarea asp-for="Diagnosis" class="form-control" rows="3"></textarea>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="Prescription"></label>
+                <textarea asp-for="Prescription" class="form-control" rows="3"></textarea>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="LabTests"></label>
+                <textarea asp-for="LabTests" class="form-control" rows="3"></textarea>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="Symptoms"></label>
+                <textarea asp-for="Symptoms" class="form-control" rows="3"></textarea>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="Treatment"></label>
+                <textarea asp-for="Treatment" class="form-control" rows="3"></textarea>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="Notes"></label>
+                <textarea asp-for="Notes" class="form-control" rows="3"></textarea>
+            </div>
+
+            <div class="form-check">
+                <input asp-for="IsConfidential" type="checkbox" class="form-check-input" />
+                <label asp-for="IsConfidential" class="form-check-label">Mark as Confidential</label>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-block mt-4">Update Record</button>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

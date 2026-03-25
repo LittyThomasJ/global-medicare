@@ -1,0 +1,61 @@
+@{
+    ViewData["Title"] = "Patients";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+@model List<GlobalMedicare.Models.Patient>
+
+<div class="page-header">
+    <h1>Patients</h1>
+    <p>Manage and view all patient records</p>
+</div>
+
+<div class="action-buttons mb-4">
+    <a href="/Patients/Create" class="btn btn-primary">Add New Patient</a>
+    <input type="text" id="searchInput" placeholder="Search patients..." class="search-input" style="flex: 1; padding: 10px; border: 1px solid #ddd; border-radius: 4px;" />
+</div>
+
+@if (Model == null || Model.Count == 0)
+{
+    <div class="alert alert-info">
+        No patients found. <a href="/Patients/Create">Create the first patient</a>.
+    </div>
+}
+else
+{
+    <div class="card">
+        <div class="card-body">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Patient ID</th>
+                        <th>Name</th>
+                        <th>Age</th>
+                        <th>Gender</th>
+                        <th>Email</th>
+                        <th>Phone</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var patient in Model)
+                    {
+                        <tr>
+                            <td>@patient.PatientId</td>
+                            <td>@patient.FirstName @patient.LastName</td>
+                            <td>@patient.Age</td>
+                            <td>@patient.Gender</td>
+                            <td>@patient.Email</td>
+                            <td>@patient.PhoneNumber</td>
+                            <td>
+                                <a href="/Patients/Details/@patient.Id" class="btn btn-sm btn-info">View</a>
+                                <a href="/Patients/Edit/@patient.Id" class="btn btn-sm btn-warning">Edit</a>
+                                <a href="/Patients/Delete/@patient.Id" class="btn btn-sm btn-danger" data-confirm-delete>Delete</a>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+}

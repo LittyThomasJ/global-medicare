@@ -1,0 +1,58 @@
+@{
+    ViewData["Title"] = "Medical Records";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+@model List<GlobalMedicare.Models.MedicalRecord>
+
+<div class="page-header">
+    <h1>Medical Records</h1>
+    <p>Manage patient medical records</p>
+</div>
+
+<div class="action-buttons mb-4">
+    <a href="/MedicalRecords/Create" class="btn btn-primary">Create New Record</a>
+</div>
+
+@if (Model == null || Model.Count == 0)
+{
+    <div class="alert alert-info">
+        No medical records found.
+    </div>
+}
+else
+{
+    <div class="card">
+        <div class="card-body">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Patient</th>
+                        <th>Doctor</th>
+                        <th>Type</th>
+                        <th>Diagnosis</th>
+                        <th>Date</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var record in Model)
+                    {
+                        <tr>
+                            <td>@record.Patient?.FirstName @record.Patient?.LastName</td>
+                            <td>@record.Doctor?.FirstName @record.Doctor?.LastName</td>
+                            <td>@record.RecordType</td>
+                            <td>@(record.Diagnosis?.Length > 50 ? record.Diagnosis.Substring(0, 50) + "..." : record.Diagnosis)</td>
+                            <td>@record.RecordDate.ToString("MM/dd/yyyy")</td>
+                            <td>
+                                <a href="/MedicalRecords/Details/@record.Id" class="btn btn-sm btn-info">View</a>
+                                <a href="/MedicalRecords/Edit/@record.Id" class="btn btn-sm btn-warning">Edit</a>
+                                <a href="/MedicalRecords/Delete/@record.Id" class="btn btn-sm btn-danger" data-confirm-delete>Delete</a>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+}

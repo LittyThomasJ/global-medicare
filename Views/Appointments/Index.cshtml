@@ -1,0 +1,64 @@
+@{
+    ViewData["Title"] = "Appointments";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+@model List<GlobalMedicare.Models.Appointment>
+
+<div class="page-header">
+    <h1>Appointments</h1>
+    <p>Manage patient appointments</p>
+</div>
+
+<div class="action-buttons mb-4">
+    <a href="/Appointments/Create" class="btn btn-primary">Book New Appointment</a>
+</div>
+
+@if (Model == null || Model.Count == 0)
+{
+    <div class="alert alert-info">
+        No appointments found. <a href="/Appointments/Create">Book the first appointment</a>.
+    </div>
+}
+else
+{
+    <div class="card">
+        <div class="card-body">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Patient</th>
+                        <th>Doctor</th>
+                        <th>Date</th>
+                        <th>Time</th>
+                        <th>Status</th>
+                        <th>Reason</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var appointment in Model.OrderByDescending(a => a.AppointmentDate))
+                    {
+                        <tr>
+                            <td>@appointment.Patient?.FirstName @appointment.Patient?.LastName</td>
+                            <td>@appointment.Doctor?.FirstName @appointment.Doctor?.LastName</td>
+                            <td>@appointment.AppointmentDate.ToString("MM/dd/yyyy")</td>
+                            <td>@(appointment.AppointmentTime?.ToString("HH:mm") ?? "-")</td>
+                            <td>
+                                <span class="badge badge-@(appointment.Status == "Completed" ? "success" : appointment.Status == "Cancelled" ? "danger" : "warning")">
+                                    @appointment.Status
+                                </span>
+                            </td>
+                            <td>@appointment.Reason</td>
+                            <td>
+                                <a href="/Appointments/Details/@appointment.Id" class="btn btn-sm btn-info">View</a>
+                                <a href="/Appointments/Edit/@appointment.Id" class="btn btn-sm btn-warning">Edit</a>
+                                <a href="/Appointments/Cancel/@appointment.Id" class="btn btn-sm btn-danger">Cancel</a>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+}

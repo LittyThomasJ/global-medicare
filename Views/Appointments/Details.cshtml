@@ -1,0 +1,97 @@
+@{
+    ViewData["Title"] = "Appointment Details";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+@model GlobalMedicare.Models.Appointment
+
+<div class="page-header">
+    <h1>Appointment Details</h1>
+</div>
+
+<div class="action-buttons mb-4">
+    <a href="/Appointments" class="btn btn-secondary">Back to List</a>
+    <a href="/Appointments/Edit/@Model.Id" class="btn btn-info">Edit</a>
+    <a href="/Appointments/Reschedule/@Model.Id" class="btn btn-warning">Reschedule</a>
+    <a href="/Appointments/Cancel/@Model.Id" class="btn btn-danger">Cancel</a>
+</div>
+
+<div class="card">
+    <div class="card-header">
+        <h2>Appointment Information</h2>
+    </div>
+    <div class="card-body">
+        <table>
+            <tr>
+                <td><strong>Patient:</strong></td>
+                <td>
+                    <a href="/Patients/Details/@Model.Patient?.Id">@Model.Patient?.FirstName @Model.Patient?.LastName</a>
+                </td>
+            </tr>
+            <tr>
+                <td><strong>Doctor:</strong></td>
+                <td>
+                    <a href="/Doctors/Details/@Model.Doctor?.Id">Dr. @Model.Doctor?.FirstName @Model.Doctor?.LastName</a>
+                </td>
+            </tr>
+            <tr>
+                <td><strong>Date:</strong></td>
+                <td>@Model.AppointmentDate.ToString("MMMM dd, yyyy")</td>
+            </tr>
+            <tr>
+                <td><strong>Time:</strong></td>
+                <td>@(Model.AppointmentTime?.ToString("HH:mm") ?? "-")</td>
+            </tr>
+            <tr>
+                <td><strong>Status:</strong></td>
+                <td>
+                    <span class="badge badge-@(Model.Status == "Completed" ? "success" : Model.Status == "Cancelled" ? "danger" : "warning")">
+                        @Model.Status
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td><strong>Reason:</strong></td>
+                <td>@Model.Reason</td>
+            </tr>
+            <tr>
+                <td><strong>Notes:</strong></td>
+                <td>@Model.Notes</td>
+            </tr>
+        </table>
+    </div>
+</div>
+
+@section CSS {
+    <style>
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        tr {
+            border-bottom: 1px solid #ddd;
+        }
+        td {
+            padding: 12px;
+        }
+        td strong {
+            min-width: 120px;
+            display: inline-block;
+        }
+        .badge {
+            padding: 4px 8px;
+            border-radius: 3px;
+            font-size: 12px;
+            color: white;
+        }
+        .badge-success {
+            background-color: #4caf50;
+        }
+        .badge-warning {
+            background-color: #ff9800;
+        }
+        .badge-danger {
+            background-color: #f44336;
+        }
+    </style>
+}

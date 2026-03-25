@@ -1,0 +1,63 @@
+@{
+    ViewData["Title"] = "Delete Patient";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+@model GlobalMedicare.Models.Patient
+
+<div class="page-header">
+    <h1>Delete Patient</h1>
+</div>
+
+<div class="card" style="max-width: 500px;">
+    <div class="card-header">
+        <h2>Confirm Deletion</h2>
+    </div>
+    <div class="card-body">
+        <p class="alert alert-warning">
+            Are you sure you want to delete <strong>@Model.FirstName @Model.LastName</strong>? This action cannot be undone.
+        </p>
+
+        <table class="details-table">
+            <tr>
+                <td><strong>Name:</strong></td>
+                <td>@Model.FirstName @Model.LastName</td>
+            </tr>
+            <tr>
+                <td><strong>Patient ID:</strong></td>
+                <td>@Model.PatientId</td>
+            </tr>
+            <tr>
+                <td><strong>Email:</strong></td>
+                <td>@Model.Email</td>
+            </tr>
+            <tr>
+                <td><strong>Phone:</strong></td>
+                <td>@Model.PhoneNumber</td>
+            </tr>
+        </table>
+    </div>
+    <div class="card-footer">
+        <form method="post" style="display: inline;">
+            <button type="submit" class="btn btn-danger">Yes, Delete</button>
+        </form>
+        <a href="/Patients/Details/@Model.Id" class="btn btn-secondary">Cancel</a>
+    </div>
+</div>
+
+@section CSS {
+    <style>
+        .details-table {
+            width: 100%;
+            padding: 0;
+            border-collapse: collapse;
+            margin-bottom: 20px;
+        }
+        .details-table tr {
+            border-bottom: 1px solid #ddd;
+        }
+        .details-table td {
+            padding: 12px;
+        }
+    </style>
+}

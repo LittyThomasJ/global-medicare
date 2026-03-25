@@ -1,0 +1,147 @@
+@{
+    ViewData["Title"] = "Doctor Details";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+@model GlobalMedicare.Models.Doctor
+
+<div class="page-header">
+    <h1>Dr. @Model.FirstName @Model.LastName</h1>
+    <p>@Model.Specialization | License: @Model.LicenseNumber</p>
+</div>
+
+<div class="action-buttons mb-4">
+    <a href="/Doctors" class="btn btn-secondary">Back to List</a>
+    <a href="/Doctors/Edit/@Model.Id" class="btn btn-info">Edit</a>
+    <a href="/Doctors/Delete/@Model.Id" class="btn btn-danger">Delete</a>
+</div>
+
+<div class="card">
+    <div class="card-header">
+        <h2>Professional Information</h2>
+    </div>
+    <div class="card-body">
+        <table>
+            <tr>
+                <td><strong>Name:</strong></td>
+                <td>@Model.FirstName @Model.LastName</td>
+            </tr>
+            <tr>
+                <td><strong>Specialization:</strong></td>
+                <td>@Model.Specialization</td>
+            </tr>
+            <tr>
+                <td><strong>Experience:</strong></td>
+                <td>@(Model.ExperienceYears ?? 0) years</td>
+            </tr>
+            <tr>
+                <td><strong>Qualification:</strong></td>
+                <td>@Model.Qualification</td>
+            </tr>
+            <tr>
+                <td><strong>License Number:</strong></td>
+                <td>@Model.LicenseNumber</td>
+            </tr>
+            <tr>
+                <td><strong>Email:</strong></td>
+                <td>@Model.Email</td>
+            </tr>
+            <tr>
+                <td><strong>Phone:</strong></td>
+                <td>@Model.PhoneNumber</td>
+            </tr>
+            <tr>
+                <td><strong>Office Address:</strong></td>
+                <td>@Model.OfficeAddress</td>
+            </tr>
+            <tr>
+                <td><strong>Office Phone:</strong></td>
+                <td>@Model.OfficePhone</td>
+            </tr>
+            <tr>
+                <td><strong>Status:</strong></td>
+                <td>
+                    <span class="badge badge-@(Model.IsAvailable ? "success" : "danger")">
+                        @(Model.IsAvailable ? "Available" : "Unavailable")
+                    </span>
+                </td>
+            </tr>
+        </table>
+    </div>
+</div>
+
+@if (Model.Bio != null)
+{
+    <div class="card mt-3">
+        <div class="card-header">
+            <h2>Biography</h2>
+        </div>
+        <div class="card-body">
+            <p>@Model.Bio</p>
+        </div>
+    </div>
+}
+
+@if (ViewBag.Appointments != null && ViewBag.Appointments.Count > 0)
+{
+    <div class="card mt-3">
+        <div class="card-header">
+            <h2>Upcoming Appointments</h2>
+        </div>
+        <div class="card-body">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Patient</th>
+                        <th>Date</th>
+                        <th>Time</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var appt in ((List<GlobalMedicare.Models.Appointment>)ViewBag.Appointments).OrderBy(a => a.AppointmentDate))
+                    {
+                        <tr>
+                            <td>@appt.Patient?.FirstName @appt.Patient?.LastName</td>
+                            <td>@appt.AppointmentDate.ToString("MM/dd/yyyy")</td>
+                            <td>@(appt.AppointmentTime?.ToString("HH:mm") ?? "-")</td>
+                            <td><span class="badge badge-@(appt.Status == "Completed" ? "success" : "warning")">@appt.Status</span></td>
+                            <td><a href="/Appointments/Details/@appt.Id" class="btn btn-sm btn-info">View</a></td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+}
+
+@section CSS {
+    <style>
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        tr {
+            border-bottom: 1px solid #ddd;
+        }
+        td {
+            padding: 12px;
+        }
+        .badge {
+            padding: 4px 8px;
+            border-radius: 3px;
+            font-size: 12px;
+            color: white;
+        }
+        .badge-success {
+            background-color: #4caf50;
+        }
+        .badge-warning {
+            background-color: #ff9800;
+        }
+        .badge-danger {
+            background-color: #f44336;
+        }
+    </style>
+}
